@@ -35,6 +35,7 @@
 - [ ] Colors a terminal (verd=open, groc=filtered, etc.).
 - [ ] Resum final (nombre de ports oberts, temps total, host escanejats).
 - [ ] Perfils d'escaneig predefinits (ràpid: top-100 ports; complet: 1-65535).
+- [ ] **Selector de tipus d'escaneig** (decidit): flag per defecte (`-s connect|syn|...`, a l'estil nmap `-sT`/`-sS`), i si no es passa cap flag de tipus, caure a un menú interactiu numerat. Només té sentit un cop hi hagi ≥2 tipus d'escaneig implementats (ara mateix només hi ha connect scan) — fer-ho després del SYN scan.
 - [ ] Fitxer de configuració (timeouts, workers, llista de ports per defecte).
 - [ ] Escanejar múltiples hosts / rangs CIDR a la vegada.
 
