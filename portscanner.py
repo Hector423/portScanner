@@ -2,8 +2,10 @@
 """TCP connect scanner amb banner grabbing, concurrent via threads."""
 import argparse
 import socket
+import time
 from concurrent.futures import ThreadPoolExecutor
-
+GREEN = "\033[32m"
+RESET = "\033[0m"
 
 def parse_ports(spec: str) -> list[int]:
     ports: set[int] = set()
@@ -47,11 +49,17 @@ def main() -> None:
 
     ports = parse_ports(args.ports)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        tempsInici = time.time()
+        comptPorts = 0
         futures = [pool.submit(scan_port, args.host, p, args.timeout) for p in ports]
         for future in futures:
             port, status = future.result()
             if status.startswith("open"):
-                print(f"{port}/tcp {status.strip()}")
+                comptPorts += 1
+                print(f"{GREEN}{port}{RESET}/tcp {status.strip()}")
+        tempsFinal = time.time() - tempsInici
+        print(f"Número de ports oberts: {comptPorts}")
+        print(f"Temps transcorregut: {tempsFinal:.2f}")
 
 
 if __name__ == "__main__":

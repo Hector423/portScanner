@@ -4,7 +4,7 @@
 - [ ] SYN scan (`-sS`): raw sockets, cal root/CAP_NET_RAW. Més ràpid i semi-sigilós que connect scan.
 - [ ] UDP scan: més complicat (sense handshake, cal interpretar absència de resposta o ICMP port-unreachable).
 - [ ] FIN / XMAS / NULL scan: variants per intentar esquivar firewalls senzills.
-- [ ] Detecció `open` vs `closed` vs `filtered` (ara mateix només distingeixo open/no-open).
+- [x] Detecció `open` vs `closed` vs `filtered`.
 - [ ] Ordre de ports aleatori (menys patró detectable).
 - [ ] Control de velocitat/rate limiting (no saturar la xarxa ni saltar IDS).
 - [ ] Suport IPv6.
