@@ -31,7 +31,7 @@
 - [ ] Reintents en cas de pèrdua de paquet (sobretot rellevant amb UDP).
 
 ## Sortida i usabilitat
-- [ ] Sortida en JSON/XML (per poder processar-la amb altres eines, com fa `nmap -oX`).
+- [x] Sortida en JSON (`--json`, amb `ports` i `resum` separats). XML encara pendent.
 - [x] Colors a terminal (verd pel número de port open).
 - [x] Resum final (nombre de ports oberts, temps total).
 - [ ] Perfils d'escaneig predefinits (ràpid: top-100 ports; complet: 1-65535).

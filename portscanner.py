@@ -3,6 +3,7 @@
 import argparse
 import socket
 import time
+import json
 from concurrent.futures import ThreadPoolExecutor
 GREEN = "\033[32m"
 RESET = "\033[0m"
@@ -45,6 +46,7 @@ def main() -> None:
     parser.add_argument("-p", "--ports", default="1-1024", help="ex: 22,80,443 o 1-1000")
     parser.add_argument("-t", "--timeout", type=float, default=0.5)
     parser.add_argument("-w", "--workers", type=int, default=200)
+    parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
     ports = parse_ports(args.ports)
@@ -52,14 +54,25 @@ def main() -> None:
         tempsInici = time.time()
         comptPorts = 0
         futures = [pool.submit(scan_port, args.host, p, args.timeout) for p in ports]
+        results = []
         for future in futures:
             port, status = future.result()
             if status.startswith("open"):
                 comptPorts += 1
-                print(f"{GREEN}{port}{RESET}/tcp {status.strip()}")
+                if args.json:
+                    results.append({"port": port, "status": status.strip()})
+                else:
+                    print(f"{GREEN}{port}{RESET}/tcp {status.strip()}")
         tempsFinal = time.time() - tempsInici
-        print(f"Número de ports oberts: {comptPorts}")
-        print(f"Temps transcorregut: {tempsFinal:.2f}")
+        if args.json:
+            output = {
+                "ports": results,
+                "resum": {"oberts": comptPorts, "temps": round(tempsFinal, 2)},
+            }
+            print(json.dumps(output, indent=2))
+        else:
+            print(f"Número de ports oberts: {comptPorts}")
+            print(f"Temps transcorregut: {tempsFinal:.2f}")
 
 
 if __name__ == "__main__":
